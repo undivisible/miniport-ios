@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "pocket-tally",
+  "name": "Pocket Tally",
+  "runtime": "crepus",
+  "devURL": "/tally/ir.json",
+  "widget": {
+    "title": "Pocket Tally",
+    "subtitle": "Every little thing counts",
+    "value": 42,
+    "unit": "count"
+  }
+}

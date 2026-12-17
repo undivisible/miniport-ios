@@ -1,0 +1,39 @@
+{
+  "version": 3,
+  "root": [
+    {
+      "kind": "stack",
+      "axis": "column",
+      "spacing": 20,
+      "alignItems": "leading",
+      "style": { "padding": 24 },
+      "children": [
+        { "kind": "text", "content": "Pocket Tally", "style": { "fontSize": 28, "fontWeight": 700 } },
+        { "kind": "text", "content": "Reading this week", "style": { "fontSize": 18 } },
+        {
+          "kind": "stack",
+          "axis": "row",
+          "spacing": 12,
+          "children": [
+            { "kind": "text", "content": "42", "style": { "fontSize": 64, "fontWeight": 700, "foregroundColor": "#236447" } },
+            { "kind": "text", "content": "of 60 pages", "style": { "fontSize": 18 } }
+          ]
+        },
+        { "kind": "text", "content": "18 pages left to reach your weekly goal.", "style": { "fontSize": 18 } },
+        {
+          "kind": "stack",
+          "axis": "column",
+          "spacing": 10,
+          "style": { "padding": 16, "backgroundColor": "#EAF3ED", "cornerRadius": 12, "foregroundColor": "#163D2C" },
+          "children": [
+            { "kind": "text", "content": "This week's sessions", "style": { "fontWeight": 600 } },
+            { "kind": "text", "content": "Monday · 12 pages" },
+            { "kind": "text", "content": "Wednesday · 16 pages" },
+            { "kind": "text", "content": "Friday · 14 pages" }
+          ]
+        },
+        { "kind": "text", "content": "Static preview · sample reading log. Counting and editing are not connected.", "style": { "fontSize": 14 } }
+      ]
+    }
+  ]
+}

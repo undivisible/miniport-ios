@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "id": "expo-notes",
+  "name": "Expo Notes (connection template)",
+  "runtime": "expo",
+  "devURL": "exp://127.0.0.1:8081",
+  "bundleIdentifier": "dev.miniport.expo-notes",
+  "widget": {
+    "title": "Expo Notes",
+    "subtitle": "Scratchpad in development",
+    "value": 3,
+    "unit": "notes"
+  }
+}

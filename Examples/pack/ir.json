@@ -1,0 +1,44 @@
+{
+  "version": 3,
+  "root": [
+    {
+      "kind": "scroll",
+      "axis": "column",
+      "children": [
+        {
+          "kind": "stack",
+          "axis": "column",
+          "spacing": 18,
+          "alignItems": "leading",
+          "style": { "padding": 24 },
+          "children": [
+            { "kind": "text", "content": "Pack Light", "style": { "fontSize": 28, "fontWeight": 700 } },
+            { "kind": "text", "content": "Weekend away · 2 nights", "style": { "fontSize": 18 } },
+            { "kind": "text", "content": "7 of 14 essentials packed", "style": { "fontSize": 22, "fontWeight": 600, "foregroundColor": "#8A491F" } },
+            {
+              "kind": "stack",
+              "axis": "column",
+              "spacing": 10,
+              "style": { "padding": 16, "backgroundColor": "#FFF0DE", "cornerRadius": 12, "foregroundColor": "#59331B" },
+              "children": [
+                { "kind": "text", "content": "Still to pack", "style": { "fontSize": 20, "fontWeight": 600 } },
+                { "kind": "text", "content": "Passport · check expiry date" },
+                { "kind": "text", "content": "Phone charger + travel adapter" },
+                { "kind": "text", "content": "Toiletries · bottles under 100 ml" },
+                { "kind": "text", "content": "Medication · enough for 3 days" },
+                { "kind": "text", "content": "Rain jacket" },
+                { "kind": "text", "content": "Water bottle · empty before security" },
+                { "kind": "text", "content": "Headphones" }
+              ]
+            },
+            { "kind": "text", "content": "Already packed", "style": { "fontSize": 20, "fontWeight": 600 } },
+            { "kind": "text", "content": "2 shirts · trousers · sleepwear · underwear · socks · walking shoes · day bag", "style": { "strikethrough": true } },
+            { "kind": "text", "content": "Before you leave", "style": { "fontSize": 20, "fontWeight": 600 } },
+            { "kind": "text", "content": "Save your boarding pass offline and check your airline's carry-on size limit." },
+            { "kind": "text", "content": "Static preview · sample packing list. Items cannot be checked off or edited.", "style": { "fontSize": 14 } }
+          ]
+        }
+      ]
+    }
+  ]
+}

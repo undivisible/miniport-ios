@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "pack-light",
+  "name": "Pack Light",
+  "runtime": "crepus",
+  "devURL": "/pack/ir.json",
+  "widget": {
+    "title": "Pack Light",
+    "subtitle": "Ready for the next trip",
+    "value": 7,
+    "unit": "packed"
+  }
+}
