@@ -1,0 +1,72 @@
+name: Miniport
+options:
+  deploymentTarget:
+    iOS: '17.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    GENERATE_INFOPLIST_FILE: YES
+    CURRENT_PROJECT_VERSION: '1'
+    MARKETING_VERSION: '0.1.0'
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  Miniport:
+    type: application
+    platform: iOS
+    sources:
+      - path: Miniport
+        excludes: [Resources, Info.plist, Miniport.entitlements]
+      - path: Miniport/Resources
+        buildPhase: resources
+      - path: LiveContainerSwiftUI/Miniport/MPResolver.swift
+      - path: LiveContainerSwiftUI/Miniport/MPHTTP.swift
+      - path: LiveContainerSwiftUI/Miniport/MPDiscovery.swift
+      - path: LiveContainerSwiftUI/Miniport/Crepus/CrepusViewIrModels.swift
+      - path: LiveContainerSwiftUI/Miniport/Crepus/CrepusViewIrTreeView.swift
+      - path: LiveContainerSwiftUI/Miniport/WidgetSupport/WidgetData.swift
+      - path: LiveContainerSwiftUI/Miniport/WidgetSupport/MiniportWidgetFace.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.undivisible.miniport
+        TARGETED_DEVICE_FAMILY: '1'
+        INFOPLIST_FILE: Miniport/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Miniport/Miniport.entitlements
+        INFOPLIST_KEY_CFBundleDisplayName: Miniport
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    dependencies:
+      - target: MiniportWidgets
+        embed: true
+  MiniportWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets/MiniportWidgets.swift
+      - path: LiveContainerSwiftUI/Miniport/WidgetSupport/WidgetData.swift
+      - path: LiveContainerSwiftUI/Miniport/WidgetSupport/MiniportWidgetFace.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.undivisible.miniport.widgets
+        TARGETED_DEVICE_FAMILY: '1'
+        INFOPLIST_FILE: Widgets/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Widgets/MiniportWidgets.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+  MiniportUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: MiniportTests
+    dependencies:
+      - target: Miniport
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.undivisible.miniport.minimal-uitests
+        TARGETED_DEVICE_FAMILY: '1'
+        TEST_TARGET_NAME: Miniport
+schemes:
+  Miniport:
+    build:
+      targets:
+        Miniport: all
+    test:
+      targets: [MiniportUITests]

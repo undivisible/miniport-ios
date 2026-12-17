@@ -58,6 +58,7 @@ public struct MPWidget: Codable, Equatable, Hashable, Sendable {
 
 /// Runtime family a miniport ships for.
 public enum MPRuntime: String, Codable, Equatable, Hashable, Sendable, CaseIterable {
+    case native
     case ipa
     case expo
     case crepus
@@ -294,7 +295,13 @@ public enum MPResolver {
             try validateDevURL(resolved, runtime: manifest.runtime, allowLocalHTTP: allowLocalHTTP)
             manifest.devURL = resolved
         }
-        if let artifact = manifest.artifact { try validateArtifactURL(artifact, allowLocalHTTP: allowLocalHTTP) }
+        if let artifact = manifest.artifact {
+            if manifest.runtime == .ipa {
+                try validateArtifactURL(artifact, allowLocalHTTP: allowLocalHTTP)
+            } else {
+                try validateManifestURL(artifact, allowLocalHTTP: allowLocalHTTP)
+            }
+        }
         try validateRuntimeFields(manifest)
         return manifest
     }
@@ -549,7 +556,7 @@ public enum MPResolver {
             if let d = manifest.devURL {
                 try validateDevURL(d, runtime: .expo, allowLocalHTTP: true)
             }
-        case .crepus, .web:
+        case .native, .crepus, .web:
             break
         }
     }

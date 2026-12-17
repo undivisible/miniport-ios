@@ -295,6 +295,20 @@ final class MPResolverResolveTests: XCTestCase {
         XCTAssertEqual(m.devURL?.absoluteString, "https://dev.example.com/tally/ir.json")
     }
 
+    func testSignedContentArtifactsAreNotRequiredToBeIPAs() throws {
+        for runtime in ["native", "web", "crepus"] {
+            let data = Data("""
+            {"version":1,"id":"x","name":"X","runtime":"\(runtime)","artifact":"releases/content.package.json"}
+            """.utf8)
+            let manifest = try MPResolver.decodeManifest(data: data, fetchedFrom: URL(string: "https://storage.example/apps/app.json")!)
+            XCTAssertEqual(manifest.artifact?.absoluteString, "https://storage.example/apps/releases/content.package.json")
+            let insecure = Data("""
+            {"version":1,"id":"x","name":"X","runtime":"\(runtime)","artifact":"http://studio.local/content.json"}
+            """.utf8)
+            XCTAssertThrowsError(try MPResolver.decodeManifest(data: insecure, fetchedFrom: URL(string: "https://storage.example/app.json")!))
+        }
+    }
+
     func testRelativeDevURLTraversalRejected() {
         let data = Data("""
         {"version": 1, "id": "tally", "name": "Tally", "runtime": "crepus", "devURL": "../etc/passwd.json"}

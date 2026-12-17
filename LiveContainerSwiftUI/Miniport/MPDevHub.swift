@@ -245,6 +245,8 @@ struct MPDevHub: View {
                 if let endpoint = manifest.devURL { openPreview(endpoint) }
             case .web:
                 if let endpoint = manifest.devURL { openWebPreview(endpoint) }
+            case .native:
+                library.error = "Compiled modules run in the Miniport.xcodeproj host, not the legacy loader."
             case .ipa, .expo:
                 launch(manifest, devURL: manifest.devURL)
             }

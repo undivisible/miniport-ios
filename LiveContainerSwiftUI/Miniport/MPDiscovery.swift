@@ -9,7 +9,7 @@ struct MPDevServer: Identifiable, Hashable {
 
 /// Discovery is opt-in and limited to developer services, rather than scanning LAN ports.
 @MainActor
-final class MPDiscovery: NSObject, ObservableObject, NetServiceBrowserDelegate, NetServiceDelegate {
+final class MPDiscovery: NSObject, ObservableObject, @MainActor NetServiceBrowserDelegate, @MainActor NetServiceDelegate {
     @Published var servers: [MPDevServer] = []
     @Published var status = "Search your network when you're ready."
     private var browsers: [NetServiceBrowser] = []

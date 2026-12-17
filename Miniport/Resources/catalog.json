@@ -1,0 +1,18 @@
+[
+  {
+    "id": "pocket-tally",
+    "code": "tally",
+    "name": "Pocket Tally",
+    "summary": "A small native counter for the things that matter.",
+    "source": "https://raw.githubusercontent.com/undivisible/miniport-ios/m/Examples/Store/tally.json",
+    "publicKey": "furyPuMPaaPc49KbBgPJe+5e3AdZa0nIP8RuS9KmXCY="
+  },
+  {
+    "id": "pack-light",
+    "code": "pack",
+    "name": "Pack Light",
+    "summary": "A packing list that remembers where you left off.",
+    "source": "https://raw.githubusercontent.com/undivisible/miniport-ios/m/Examples/Store/pack.json",
+    "publicKey": "furyPuMPaaPc49KbBgPJe+5e3AdZa0nIP8RuS9KmXCY="
+  }
+]

@@ -5,6 +5,8 @@ Serves only the Examples/ directory over plain HTTP on a loopback port, so
 MPResolver can exercise developer-mode (allowLocalHTTP) resolution locally.
 
 Endpoints:
+    /Store/tally.json  Signed native counter manifest for the minimal host
+    /Store/pack.json   Signed web packing-list manifest for the minimal host
     /tally.json        Pocket Tally manifest (runtime: crepus)
     /pack.json         Pack Light manifest (runtime: crepus)
     /tally/ir.json     Pocket Tally Crepus IR (real schema, version 3)
@@ -13,15 +15,15 @@ Endpoints:
     /__changes         poll endpoint returning {"changed": bool, "rev": int}
 
 Primary discovery mechanism is Bonjour advertisement:
-    _miniport._tcp local.  port <PORT>, TXT path=/tally.json
+    _miniport._tcp local.  port <PORT>, TXT path=/Store/tally.json
 
 Run:
     python3 Tools/serve-miniport.py [--host 127.0.0.1] [--port 8787] [--no-bonjour]
 
 Notes:
 - The server defaults to loopback. Opt in to LAN access with --host 0.0.0.0.
-- Set the code registry to http://127.0.0.1:8787 and use tally or pack.
-- Manifests reference /tally/ir.json and /pack/ir.json on this server.
+- For Miniport.xcodeproj, use registry http://127.0.0.1:8787/Store and codes tally or pack.
+- The root manifests and IR endpoints are retained for the legacy reference project.
 - Changing any file under Examples/ bumps the revision served by /__changes;
   clients can long-poll /__changes for live IR updates.
 - No third-party dependencies: Python stdlib only.
@@ -146,7 +148,7 @@ def advertise_bonjour(port: int):
     try:
         process = subprocess.Popen(
             ["/usr/bin/dns-sd", "-R", SERVICE_NAME, SERVICE_TYPE, "local.",
-             str(port), "path=/tally.json"]
+             str(port), "path=/Store/tally.json"]
         )
     except OSError as error:
         print(f"[miniport-dev] Bonjour unavailable: {error}; use the HTTP URL directly.")
@@ -174,7 +176,8 @@ def main():
 
     Watcher().start()
     print(f"[miniport-dev] Serving {EXAMPLES_DIR} on http://{args.host}:{port}")
-    print("[miniport-dev] Endpoints: /tally.json /pack.json /expo-notes.json "
+    print("[miniport-dev] Minimal host: /Store/tally.json /Store/pack.json")
+    print("[miniport-dev] Legacy endpoints: /tally.json /pack.json /expo-notes.json "
           "/tally/ir.json /pack/ir.json /__changes?rev=N")
 
     try:

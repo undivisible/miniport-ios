@@ -10,6 +10,7 @@ let package = Package(
     ],
     products: [
         .library(name: "MiniportCore", targets: ["MiniportCore"]),
+        .library(name: "MiniportContent", targets: ["MiniportContent"]),
     ],
     dependencies: [],
     targets: [
@@ -31,5 +32,7 @@ let package = Package(
             dependencies: ["MiniportCore"],
             path: "Tests/MiniportCoreTests"
         ),
+        .target(name: "MiniportContent", dependencies: ["MiniportCore"], path: "Miniport/Content"),
+        .testTarget(name: "MiniportContentTests", dependencies: ["MiniportContent"], path: "Tests/MiniportContentTests"),
     ]
 )

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "pocket-tally",
+  "name": "Pocket Tally",
+  "release": 1,
+  "format": "native",
+  "document": "pocket-tally",
+  "widget": {"title": "Pocket Tally", "subtitle": "Every little thing counts", "value": "0", "unit": "count"}
+}
